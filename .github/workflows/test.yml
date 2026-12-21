@@ -31,11 +31,12 @@ jobs:
         id: schema
         uses: ./
         with:
-          url: https://example.com/
+          urls: https://example.com/
           fail-on-error: "false"
       - name: Show action outputs
+        env:
+          REPORT: ${{ steps.schema.outputs.report }}
+          ERRORS: ${{ steps.schema.outputs.errors }}
         run: |
-          echo "status=${{ steps.schema.outputs.status }}"
-          echo "errors=${{ steps.schema.outputs.errors }}"
-          echo "warnings=${{ steps.schema.outputs.warnings }}"
-          echo "schema-types=${{ steps.schema.outputs.schema-types }}"
+          echo "errors=$ERRORS"
+          echo "$REPORT"
