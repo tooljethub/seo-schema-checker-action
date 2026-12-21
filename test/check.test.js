@@ -18,19 +18,19 @@ test('valid Product schema passes', () => {
 });
 
 test('invalid JSON-LD fails', () => {
-  const result = checkHtml('<title>Test title here</title><meta name="description" content="Description"><script type="application/ld+json">{bad}</script>');
+  const result = checkHtml('<title>Test title here</title><meta name="description" content="Description"><h1>Hi</h1><script type="application/ld+json">{bad}</script>');
   assert.equal(result.ok, false);
-  assert.ok(result.errors.some((error) => error.includes('Invalid JSON-LD')));
+  assert.ok(result.errors.some((error) => error.includes('is invalid JSON')));
 });
 
 test('missing SEO essentials fail', () => {
   const result = checkHtml('<html><body>Hello</body></html>');
   assert.equal(result.ok, false);
-  assert.ok(result.errors.some((error) => error.includes('No <title>')));
-  assert.ok(result.errors.some((error) => error.includes('No JSON-LD')));
+  assert.ok(result.errors.some((error) => error.includes('Missing <title>')));
+  assert.ok(result.warnings.some((warning) => warning.includes('No JSON-LD schema found')));
 });
 
 test('FAQ questions are counted', () => {
   const html = valid.replace('</body>', '<script type="application/ld+json">{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why?"}]}</script></body>');
-  assert.equal(checkHtml(html).info.faqCount, 1);
+  assert.equal(checkHtml(html).info.faqSchemaQuestions, 1);
 });
