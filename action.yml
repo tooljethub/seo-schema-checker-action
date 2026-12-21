@@ -1,0 +1,26 @@
+name: 'SEO & Schema Checker by ToolJet Hub'
+description: 'Check URLs for title, meta description, H1, canonical, JSON-LD, FAQ schema, offers blocks and HTTP status.'
+author: 'ToolJet Hub'
+branding:
+  icon: 'search'
+  color: 'blue'
+inputs:
+  urls:
+    description: 'URLs to check, one per line or comma separated'
+    required: true
+  fail-on-error:
+    description: 'Fail the workflow when errors are found (true/false)'
+    required: false
+    default: 'true'
+  timeout-ms:
+    description: 'Request timeout in milliseconds'
+    required: false
+    default: '15000'
+outputs:
+  report:
+    description: 'JSON report of all checks'
+  errors:
+    description: 'Total number of errors found'
+runs:
+  using: 'node20'
+  main: 'src/index.js'
