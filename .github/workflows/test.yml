@@ -1,0 +1,41 @@
+name: Test
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test and quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check src/index.js
+          node --check src/check.js
+          node --check test/check.test.js
+      - name: Run tests
+        run: npm test
+      - name: Run this action
+        id: schema
+        uses: ./
+        with:
+          url: https://example.com/
+          fail-on-error: "false"
+      - name: Show action outputs
+        run: |
+          echo "status=${{ steps.schema.outputs.status }}"
+          echo "errors=${{ steps.schema.outputs.errors }}"
+          echo "warnings=${{ steps.schema.outputs.warnings }}"
+          echo "schema-types=${{ steps.schema.outputs.schema-types }}"
