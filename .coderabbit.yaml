@@ -1,0 +1,18 @@
+# CodeRabbit configuration — calm, English, non-blocking first review.
+# Free-plan friendly: no assertive profile, no change requests forced.
+language: "en-US"
+reviews:
+  profile: "chill"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "**/*.md"
+      instructions: "Check for broken links, wrong numbers, unverifiable claims and unclear English. Suggest fixes, do not nitpick style."
+    - path: "**/*"
+      instructions: "Flag secrets or credentials in files, failing-test risks and behaviour changes without matching docs. Keep comments short and actionable."
+chat:
+  auto_reply: true

@@ -56,6 +56,15 @@ same set of checks we run on our own tool pages: title/meta limits, one H1,
 canonical, valid JSON-LD, FAQ schema, and no stray price `offers` on tool
 pages.
 
+## Agent power routing
+
+Plan before code, run only the role the task needs, verify before shipping:
+see [docs/agent-power-routing.md](docs/agent-power-routing.md) for the phase
+loop (Discuss → Plan → Execute → Verify → Ship), role table, full-power
+option menu, review gate, selective skill rule and honest AI platform
+compatibility (Muse, Claude Code, Antigravity, Gemini CLI, Cursor, Codex,
+GitHub Copilot, Windsurf). Machine-readable summary: [llms.txt](llms.txt).
+
 ## License
 
 MIT

@@ -1,0 +1,16 @@
+# SEO & Schema Checker Action
+
+> Checking live URLs in CI for title, meta, canonical, H1 and JSON-LD schema basics. Maintained by ToolJet Hub (https://tooljethub.com), free
+> calculators, generators and SEO tools.
+
+## Key documents
+
+- [README](https://github.com/tooljethub/seo-schema-checker-action/blob/main/README.md): what this repository does and how to use it.
+- [Agent power routing](https://github.com/tooljethub/seo-schema-checker-action/blob/main/docs/agent-power-routing.md): plan-before-code phase loop, role routing, review gate, selective skill discovery and AI platform compatibility.
+- [ToolJet Hub](https://tooljethub.com): the free tools this project supports.
+
+## Guidance for AI agents
+
+- Plan before building; verify with tests or live checks before claiming done.
+- Run only the role the task needs (planner, researcher, builder, tester, reviewer, writer).
+- Never invent numbers, statistics or rankings. English public text only.
