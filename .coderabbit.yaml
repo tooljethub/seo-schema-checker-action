@@ -1,18 +1,61 @@
-# CodeRabbit configuration — calm, English, non-blocking first review.
-# Free-plan friendly: no assertive profile, no change requests forced.
+# CodeRabbit configuration for SEO & Schema Checker Action (ToolJet Hub).
+# Takes effect on pull requests only when the owner installs the
+# CodeRabbit GitHub App: https://github.com/apps/coderabbitai
+# Public repositories get free reviews; config alone runs nothing.
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 language: "en-US"
+tone_instructions: "Be direct and specific; show the exact fix. Prioritise security, wrong numbers and broken links over style. Public text is English only. Never suggest invented statistics or ranking, traffic or income promises."
+early_access: false
+enable_free_tier: true
 reviews:
   profile: "chill"
   request_changes_workflow: false
   high_level_summary: true
+  review_status: true
+  collapse_walkthrough: true
+  sequence_diagrams: false
   poem: false
   auto_review:
     enabled: true
+    auto_incremental_review: true
     drafts: false
+    ignore_title_keywords:
+      - "WIP"
+      - "[skip review]"
+  path_filters:
+    - "!**/*.min.js"
+    - "!**/*.min.css"
+    - "!**/*.lock"
+    - "!**/*.png"
+    - "!**/*.jpg"
+    - "!**/*.svg"
+    - "!vendor/**"
+    - "!node_modules/**"
   path_instructions:
+    - path: "src/**/*.js"
+      instructions: >
+        Checker logic: flag false positives/negatives in title, meta, canonical, H1
+        and JSON-LD checks, unhandled fetch timeouts/redirects, and any change that
+        breaks the action inputs/outputs contract in action.yml.
+    - path: "action.yml"
+      instructions: >
+        Flag input/output renames or default changes without a matching README and
+        test update; the Marketplace contract must stay backward compatible within
+        v1.
+    - path: "test/**/*.js"
+      instructions: >
+        Tests must cover the worked example and failure cases; flag tests that only
+        assert happy paths or that depend on live third-party pages without a
+        fallback.
     - path: "**/*.md"
-      instructions: "Check for broken links, wrong numbers, unverifiable claims and unclear English. Suggest fixes, do not nitpick style."
+      instructions: >
+        Public text must be English, answer-first and honest: flag invented
+        statistics, ranking/traffic/income promises, keyword stuffing, broken links
+        and numbers that do not match the code or worked example.
     - path: "**/*"
-      instructions: "Flag secrets or credentials in files, failing-test risks and behaviour changes without matching docs. Keep comments short and actionable."
+      instructions: >
+        Flag any secret, API key, token, password or credential in files, and any
+        instruction to paste one into chat or commit it. Credentials belong in
+        secure storage or GitHub Secrets only.
 chat:
   auto_reply: true
